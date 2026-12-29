@@ -1,17 +1,22 @@
 /* Youssef Dorai, portfolio. One page, one system. */
 
+/* Same title font, text font, navy, blue and yellow as the video portfolio in /videos. */
+@font-face { font-family: Big; src: url(videos/f/bs.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Man; src: url(videos/f/m5.woff2) format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: Man; src: url(videos/f/m8.woff2) format("woff2"); font-weight: 600 900; font-display: swap; }
+
 :root {
   /* colour: light and quiet, after the LinkedIn banner without copying it.
      Soft white page, navy-black ink, a calm blue and pale blue-grey for the work,
      and the banner's pink-red (softened) for recording details only. */
-  --bg: #FAFAF9; --panel: #EEF2F6; --standin: #E1E8F0; --frame: #FFFFFF;
-  --text: #13213A; --muted: #5A6577;
-  --accent: #17325C; --accent-ink: #FFFFFF; --accent-hover: #234479;
-  --rec: #E04E79;
+  --bg: #F6F8FB; --panel: #E9EFF6; --standin: #E1E8F0; --frame: #FFFFFF;
+  --text: #13294B; --muted: #5A6577;
+  --accent: #13294B; --accent-ink: #FFFFFF; --accent-hover: #234479;
+  --rec: #FFC93C;
   --line: rgba(19, 33, 58, .1); --grid: rgba(19, 33, 58, .045);
-  --trail: #8FB3E6; --trail-2: #EE9BB5;
+  --trail: #8FB3E6; --trail-2: #FFC93C;
   --clip-a: #2E6BC6; --clip-a-ink: #FFFFFF; --clip-b: #DCE6F1; --clip-b-ink: #13213A;
-  --close-bg: #13294B; --close-text: #F4F6FA; --close-muted: #A7B4C8; --close-line: rgba(244, 246, 250, .16); --close-accent: #EE6F95;
+  --close-bg: #13294B; --close-text: #F4F6FA; --close-muted: #A7B4C8; --close-line: rgba(244, 246, 250, .16); --close-accent: #FFC93C;
 }
 [data-theme="night"] {
   --trail: var(--accent); --trail-2: var(--clip-a); --rec: var(--accent);
@@ -42,8 +47,8 @@
 }
 :root {
   /* type */
-  --f-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
-  --f-text: "Figtree", system-ui, sans-serif;
+  --f-display: Big, Impact, system-ui, sans-serif;
+  --f-text: Man, system-ui, sans-serif;
   --t-name: clamp(50px, 11vw, 160px);
   --t-line: clamp(26px, 2.9vw, 42px);
   --t-h2: clamp(32px, 3.4vw, 48px);
@@ -194,7 +199,7 @@ a.is-todo-hidden { display: none !important; }
 .hero__name {
   font-size: var(--t-name); line-height: .92;
   font-variation-settings: "wdth" 78, "opsz" 96;
-  font-weight: 500; letter-spacing: -.035em;
+  font-weight: 500; letter-spacing: -.005em;
   white-space: nowrap;
 }
 .hero__line {
@@ -566,3 +571,7 @@ main, .closing { position: relative; z-index: 1; }
 .rec__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rec, var(--accent)); }
 .rec__tc { color: var(--text); min-width: 11ch; }
 @media (max-width: 760px) { .rec { display: none; } }
+
+/* the yellow button is the one shared with /videos */
+.hero .btn--primary { background: #FFC93C; color: #13294B; font-weight: 800; }
+.hero .btn--primary:hover { background: #FFD666; }
