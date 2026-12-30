@@ -80,6 +80,8 @@ dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:n
 #bx{position:relative;width:min(96vw,calc((100svh - 84px)*.5625));}#bx.wide{width:min(96vw,calc((100svh - 84px)*1.7777))}#bx .top{display:flex;justify-content:space-between;align-items:center;gap:12px;height:56px;font-weight:800}#x{height:44px;padding:0 16px;border-radius:12px;background:#ffffff24;font-weight:800}
 #vw{position:relative;aspect-ratio:9/16}.wide #vw{aspect-ratio:16/9}#vw video{width:100%;height:100%;border-radius:18px;background:#000;display:block}video::cue{background:#10264a;color:#fff;font:800 1em Man,sans-serif}
 #end{position:absolute;inset:0;border-radius:18px;background:#0f1230e6;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:20px;text-align:center}#end b{font:800 40px/1 Big,Impact,sans-serif;margin-bottom:8px}
+/* One thin line behind the content. It sits above the section colours and under everything else. */
+body{position:relative}#ln{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:hidden}:where(#op,#mk,#of,#cu,#yt,#br)>:where(*){position:relative;z-index:1}@media print{#ln{display:none}}
 </style></head><body>
 
 <header id="op"><div class="ot"><h1><b data-t="h1a" id="h1a">I'm Youssef.</b> <span data-t="h1b">I make complicated things easy to watch.</span></h1>
@@ -94,6 +96,7 @@ dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:n
 <button class="ic" id="lang" aria-label="Version française">FR</button>
 <button class="ic" id="pau" aria-pressed="false" aria-label="Pause all motion"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path id="pi" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
 </header>
+<svg id="ln" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0"/></defs><path fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/></svg>
 <main id="mn">
 <section id="mk"><h2 data-t="mkh">Your customers won't read it. They'll watch it.</h2>
 <p class="ld" data-t="hwh">Here is how we make yours.</p>
@@ -171,5 +174,25 @@ const setL=f=>{fr=f;document.documentElement.lang=f?'fr':'en';document.querySele
 $('#lang').onclick=()=>setL(!fr);const hp=new URLSearchParams(location.hash.slice(1));who=(hp.get('hi')||'').slice(0,24);const fs1={immox:'mk',youtube:'yt',film:'cu'}[hp.get('first')];if(fs1)$('#mn').prepend($('#'+fs1));
 setL(hp.has('fr')||(!hp.has('en')&&/^fr/i.test(navigator.language)));requestAnimationFrame(tick);
 }
+</script>
+<script>
+/* Each row: section, then x and y as a share of that section. "o" draws a loop: centre x, y and size in px. */
+(()=>{const S=document.getElementById('ln'),G=S.querySelector('linearGradient'),P=S.querySelector('path');
+const T={op:['#2e6bc6',.26],mk:['#13294b',.17],of:['#2e6bc6',.24],cu:['#fff',.2],yt:['#fff',.24],br:['#fff',.17]};
+const L=[['op',.485,-.02],['op',.51,.2,40],['op',.545,.5],['op',.535,.9],['mk',.71,.27],['mk',.652,.63],['mk',.68,.9],['of',.77,.1],['of',.842,.32],['of',.835,.55],['of',.84,.76],['of',.74,.93],['cu',.53,.05],['cu',.432,.38],['cu',.437,.75],['yt',.405,.05],['yt',.413,.5],['yt',.45,.95],['br',.535,.16],['br',.522,.45],['br',.545,.78],['br',.7,.93],['br',.88,1.02]];
+const M=[['op',.75,.28],['op',.5,.49],['op',.6,.6],['op',.86,.715],['op',.46,.81],['op',.42,.9],['op',.62,.985],['mk',.84,.16,24],['mk',.974,.42],['mk',.976,.7],['mk',.8,.94],['of',.9,.06],['of',.976,.22],['of',.97,.55],['of',.978,.88],['of',.84,.98],['cu',.7,.1],['cu',.76,.24],['cu',.974,.42],['cu',.93,.7],['yt',.8,.03],['yt',.86,.17],['yt',.972,.36],['yt',.8,.75],['br',.6,.02],['br',.75,.2],['br',.92,.36],['br',.975,.5],['br',.968,.72],['br',.93,.86],['br',.78,1.01]];
+const loop=(x,y,r)=>[...Array(9)].map((_,m)=>{const n=m+1,t=(-75+n*45)*Math.PI/180;return [x+r*1.12*Math.cos(t),y+r*Math.sin(t)+r*.17*(n-4)]});
+let k='';
+function draw(){const w=document.documentElement.clientWidth,h=document.body.offsetHeight;if(k===w+'x'+h)return;k=w+'x'+h;
+const B={};for(const i in T){const e=document.getElementById(i);B[i]=[e.offsetTop,e.offsetHeight]}
+S.setAttribute('width',w);S.setAttribute('height',h);G.setAttribute('y2',h);
+G.innerHTML=Object.keys(T).map(i=>[B[i][0],B[i][0]+B[i][1]].map(y=>`<stop offset="${y/h}" stop-color="${T[i][0]}" stop-opacity="${T[i][1]}"/>`).join('')).join('');
+const q=(w>900?L:M).flatMap(([i,x,y,r])=>{const a=x*w,b=B[i][0]+y*B[i][1];return r?loop(a,b,w>900?r*Math.min(1.3,w/1366):r):[[a,b]]});
+let d='M'+q[0].map(n=>n.toFixed(1));
+for(let n=0;n<q.length-1;n++){const a=q[n-1]||q[n],b=q[n],c=q[n+1],e=q[n+2]||c,D=(u,v)=>Math.sqrt(Math.hypot(u[0]-v[0],u[1]-v[1]))||1,x=D(a,b),y=D(b,c),z=D(c,e),
+u=[0,1].map(j=>n?(x*x*c[j]-y*y*a[j]+(2*x*x+3*x*y+y*y)*b[j])/(3*x*(x+y)):b[j]),v=[0,1].map(j=>e!==c?(z*z*b[j]-y*y*e[j]+(2*z*z+3*z*y+y*y)*c[j])/(3*z*(z+y)):c[j]);
+d+='C'+[u,v,c].map(t=>t.map(n=>n.toFixed(1))).join(' ')}
+P.setAttribute('d',d)}
+draw();new ResizeObserver(draw).observe(document.body)})();
 </script>
 </body></html>
